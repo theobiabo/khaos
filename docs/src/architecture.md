@@ -1,9 +1,4 @@
----
-title: How it works
-description: Follow a physical sample through every stage of the khaos entropy pipeline.
-sidebar:
-  order: 2
----
+# How it works
 
 khaos keeps entropy processing in Rust. NAPI-rs and TypeScript only adapt that core API for Node.js.
 
@@ -124,12 +119,11 @@ Replay mode is predictable and must not be used to generate secrets.
 
 ```text
 khaos/
-├── apps/
-│   └── doc/                         Astro renderer and documentation content
 ├── crates/
 │   ├── khaos_core/                  Entropy pipeline
 │   ├── khaos_cli/                   Rust TUI
 │   └── khaos_napi/                  Node.js adapter
+├── docs/                            mdBook configuration and chapters
 └── packages/
     └── typescript/                  TypeScript-facing API
 ```
@@ -139,7 +133,6 @@ The dependency direction is one-way:
 ```text
 TypeScript → NAPI-rs → Rust core
 Rust TUI → Rust core
-Astro → local documentation content
 ```
 
 The binding does not reimplement cryptographic behavior. That keeps one source of truth for the entropy pipeline.

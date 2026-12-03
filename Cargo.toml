@@ -12,3 +12,6 @@ edition = "2021"
 license = "MIT"
 repository = "https://github.com/theobiabo/khaos"
 homepage = "https://github.com/theobiabo/khaos"
+
+[workspace.dependencies]
+khaos_core = { path = "crates/khaos_core" }

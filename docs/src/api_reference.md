@@ -1,9 +1,4 @@
----
-title: API reference
-description: Contracts for the Rust, NAPI-rs, and TypeScript APIs.
-sidebar:
-  order: 5
----
+# API reference
 
 ## Rust functions
 

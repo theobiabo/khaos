@@ -1,4 +1,3 @@
 packages:
-  - "apps/*"
   - "packages/*"
-  - "crates/*"
+  - "crates/khaos_napi"

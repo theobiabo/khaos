@@ -23,7 +23,7 @@ coverage/
 coverage-final.json
 **/dist/
 **/build/
-**/.astro/
+/docs/book/
 **/.nuxt/
 **/.svelte-kit/
 **/.output/

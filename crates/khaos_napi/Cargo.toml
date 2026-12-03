@@ -10,7 +10,7 @@ homepage.workspace = true
 crate-type = ["cdylib"]
 
 [dependencies]
-khaos_core = { path = "../khaos_core" }
+khaos_core.workspace = true
 napi = { version = "3.3.0", default-features = false, features = ["napi8"] }
 napi-derive = "3.2.5"
 

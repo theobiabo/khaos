@@ -1,9 +1,4 @@
----
-title: Add a language binding
-description: Build new language adapters around the Rust core without creating another entropy implementation.
-sidebar:
-  order: 8
----
+# Add a language binding
 
 A khaos binding is an adapter around `khaos_core`. It translates language values into Rust values, calls the core, and translates the result back. It does not implement extraction, pool mixing, or generation itself.
 

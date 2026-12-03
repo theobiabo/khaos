@@ -1,9 +1,4 @@
----
-title: Rust usage
-description: Analyze samples, generate bytes, and manage an entropy pool in Rust.
-sidebar:
-  order: 3
----
+# Rust usage
 
 The Rust API lives in `crates/khaos_core`. The crate is not published, so applications currently use it as a path or Git dependency.
 
@@ -145,4 +140,4 @@ fn main() {
 }
 ```
 
-See the [API reference](/api_reference/) for every error variant and function contract.
+See the [API reference](api_reference.md) for every error variant and function contract.

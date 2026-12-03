@@ -1,13 +1,8 @@
----
-title: Node and TypeScript
-description: Build and use the native khaos binding from TypeScript.
-sidebar:
-  order: 4
----
+# Node and TypeScript
 
 The TypeScript package calls the Rust core through NAPI-rs. Entropy extraction and generation still happen in Rust.
 
-The package is not published to npm yet. The following instructions apply to the repository workspace. For a complete service boundary, error strategy, HTTP example, and deployment checklist, continue with [Application integration](/production_usage/).
+The package is not published to npm yet. The following instructions apply to the repository workspace. For a complete service boundary, error strategy, HTTP example, and deployment checklist, continue with [Application integration](production_usage.md).
 
 ## Build the native module
 
@@ -83,9 +78,9 @@ console.log(Buffer.from(first).equals(Buffer.from(second)));
 
 The result is `true` because both calls use the same seed, sample, and length.
 
-:::danger[Do not use replay mode for secrets]
-A known seed produces predictable output. Replay mode exists for tests, demonstrations, and debugging.
-:::
+> **Do not use replay mode for secrets**
+>
+> A known seed produces predictable output. Replay mode exists for tests, demonstrations, and debugging.
 
 ## Use bytes captured elsewhere
 

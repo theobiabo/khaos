@@ -1,9 +1,4 @@
----
-title: Development guide
-description: Find the code, run focused checks, and add new functionality without crossing boundaries.
-sidebar:
-  order: 7
----
+# Development guide
 
 ## Repository map
 
@@ -13,7 +8,7 @@ sidebar:
 | `crates/khaos_napi`   | Conversion between Node.js values and Rust values         |
 | `crates/khaos_cli`    | Rust terminal application and TUI                         |
 | `packages/typescript` | TypeScript names, defaults, and public package surface    |
-| `apps/doc`            | Astro renderer and documentation content                  |
+| `docs`                | mdBook configuration and Markdown chapters                |
 
 ## Rust core modules
 
@@ -58,7 +53,7 @@ Keep bindings thin:
 3. Call `khaos_core`.
 4. Convert the result or error back.
 
-Do not implement a second entropy pipeline in the binding. Follow [Add a language binding](/binding_guide/) for API naming, byte semantics, errors, lifecycle decisions, tests, and release requirements.
+Do not implement a second entropy pipeline in the binding. Follow [Add a language binding](binding_guide.md) for API naming, byte semantics, errors, lifecycle decisions, tests, and release requirements.
 
 ## Change the entropy pipeline
 
@@ -67,22 +62,22 @@ When changing extraction or generation:
 1. Add or update a public behavior test.
 2. Run Rust formatting and Clippy.
 3. Run the full workspace tests.
-4. Update `apps/doc/src/content/docs/architecture.md`.
-5. Update `apps/doc/src/content/docs/api_reference.md` if the contract changed.
+4. Update `docs/src/architecture.md`.
+5. Update `docs/src/api_reference.md` if the contract changed.
 6. Describe security implications in the pull request.
 
 ## Documentation
 
-All documentation lives in `apps/doc/src/content/docs`. Astro loads it through `apps/doc/src/content.config.ts`.
+Add chapters to `docs/src` and list them in `docs/src/SUMMARY.md`.
 
 Run the local site with:
 
 ```bash
-pnpm dev
+pnpm docs:dev
 ```
 
 Run a production documentation check with:
 
 ```bash
-pnpm --filter @khaos/doc build
+pnpm docs:build
 ```
