@@ -1,9 +1,4 @@
----
-title: Rust TUI
-description: Inspect a recorded physical sample and generate bytes from the terminal.
-sidebar:
-  order: 5
----
+# Rust TUI
 
 The `khaos` command is a Rust terminal user interface built directly on `khaos_core`. It does not pass through Node.js or the TypeScript binding.
 

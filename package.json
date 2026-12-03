@@ -9,14 +9,16 @@
   },
   "scripts": {
     "build": "cargo build --workspace --release && turbo run build",
-    "dev": "turbo run dev --parallel",
+    "dev": "turbo run dev --filter=@khaos/typescript",
     "format": "cargo fmt --all && prettier --write .",
     "format:check": "cargo fmt --all --check && prettier --check .",
-    "lint": "cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings && turbo run lint",
-    "typecheck": "turbo run typecheck",
-    "test": "cargo test --workspace && turbo run test",
+    "lint": "cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings && turbo run lint --filter=@khaos/typescript",
+    "typecheck": "cargo check --workspace && turbo run typecheck --filter=@khaos/typescript",
+    "test": "cargo test --workspace && turbo run test --filter=@khaos/typescript",
     "commitlint": "commitlint --edit",
-    "prepare": "husky"
+    "prepare": "husky",
+    "docs:dev": "mdbook serve docs",
+    "docs:build": "mdbook build docs"
   },
   "lint-staged": {
     "*.{css,js,json,jsonc,jsx,md,mdx,mjs,ts,tsx,yaml,yml}": "prettier --write"
@@ -27,7 +29,6 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.5.1",
     "prettier": "^3.6.2",
-    "prettier-plugin-astro": "^0.14.1",
     "turbo": "^2.5.6",
     "typescript": "^5.9.3"
   }

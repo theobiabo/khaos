@@ -719,8 +719,8 @@ function __napiStampBindingTarget(exportsObject, target) {
   ) {
     if (exportsObject.__napiBindingTarget === target) {
       // Already ours: the root entry aliases the object it loaded, so a WASI
-      // fallback candidate — or a `NAPI_RS_NATIVE_LIBRARY_PATH` override that
-      // is a generated loader — arrives already stamped with this same value.
+      // fallback candidate (or a `NAPI_RS_NATIVE_LIBRARY_PATH` override that
+      // is a generated loader) arrives already stamped with this same value.
       return target
     }
     const error = new Error(
@@ -756,8 +756,8 @@ function __napiStampBindingTarget(exportsObject, target) {
     // object (a Proxy whose defineProperty trap refuses) is skipped, not
     // thrown over.
   }
-  // The CommonJS loaders assign this return value so `cjs-module-lexer` — and
-  // therefore Node's CJS -> ESM named export detection — can see
+  // The CommonJS loaders assign this return value so `cjs-module-lexer` (and
+  // therefore Node's CJS -> ESM named export detection) can see
   // `__napiBindingTarget` statically.
   return target
 }
@@ -771,8 +771,8 @@ function __napiStampBindingTarget(exportsObject, target) {
 // The assignment is what keeps the marker a statically visible CommonJS export:
 // `cjs-module-lexer` is Node's CJS -> ESM named export detection, it cannot see
 // a bare call, and the later `module.exports = nativeBinding` does not undo the
-// detection. The assignment itself always succeeds — its target is this
-// loader's own, still extensible `module.exports` — and the alias below then
+// detection. The assignment itself always succeeds because its target is this
+// loader's own, still extensible `module.exports`, and the alias below then
 // discards the value it wrote. What a consumer reads is whatever the guard put
 // on `nativeBinding`, so on a frozen binding, where the guard skips, the
 // linked import resolves to `undefined`.

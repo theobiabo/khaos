@@ -1,9 +1,4 @@
----
-title: Getting started
-description: Install, build, test, and run the khaos workspace.
-sidebar:
-  order: 1
----
+# Getting started
 
 This guide gets the repository running locally. The packages are not published yet, so khaos is currently used from its source workspace.
 
@@ -33,7 +28,7 @@ cd khaos
 pnpm install
 ```
 
-`pnpm install` installs Turborepo, Astro, NAPI-rs tooling, and TypeScript dependencies. Cargo downloads Rust dependencies when a Rust command first runs.
+`pnpm install` installs Turborepo, NAPI-rs tooling, and TypeScript dependencies. Cargo downloads Rust dependencies when a Rust command first runs.
 
 ## Build the workspace
 
@@ -43,11 +38,9 @@ pnpm build
 
 The root build performs these steps:
 
-1. Build `khaos_core` with Cargo.
+1. Build the Rust workspace with Cargo.
 2. Build the native Node.js module with NAPI-rs.
-3. Compile `packages/typescript`.
-4. Build the Rust TUI binary.
-5. Check and build the Astro documentation site.
+3. Compile the TypeScript package.
 
 ## Run all tests
 
@@ -55,7 +48,7 @@ The root build performs these steps:
 pnpm test
 ```
 
-This validates the Rust pipeline, native binding, TypeScript wrapper, and documentation application.
+This validates the Rust pipeline, native binding, and TypeScript wrapper.
 
 ## Run linting and type checks
 
@@ -64,7 +57,7 @@ pnpm lint
 pnpm typecheck
 ```
 
-The lint command runs Rust formatting checks, Clippy with warnings denied, TypeScript checks, and Astro checks.
+The lint command runs Rust formatting checks, Clippy with warnings denied and TypeScript checks.
 
 ## Format Rust code
 
@@ -75,10 +68,10 @@ pnpm format
 ## Run the documentation site
 
 ```bash
-pnpm dev
+pnpm docs:dev
 ```
 
-Open the local URL printed by Astro. The content and renderer both live in `apps/doc`.
+Install mdBook with `cargo install mdbook --locked`, then open the local URL printed by the server. Build the static book with `pnpm docs:build`.
 
 ## Run the Rust TUI
 
@@ -88,7 +81,7 @@ Pass a recorded sample file to the CLI:
 cargo run -p khaos_cli -- path/to/sample.bin
 ```
 
-Press `g` to generate 32 bytes and `q` or `Esc` to quit. See [Rust TUI](/cli/) for its current behavior and planned source adapters.
+Press `g` to generate 32 bytes and `q` or `Esc` to quit. See [Rust TUI](cli.md) for its current behavior and planned source adapters.
 
 ## Work on only the Rust core
 
@@ -109,14 +102,14 @@ This generates the local native module and its TypeScript declarations in `crate
 
 ## Work on only the TypeScript package
 
-Build the native dependency first, then compile and test the wrapper:
+Run the wrapper tests and build the native dependency through Turbo:
 
 ```bash
-pnpm --filter @khaos/native build
-pnpm --filter @khaos/typescript build
-pnpm --filter @khaos/typescript test
+pnpm exec turbo run test --filter=@khaos/typescript
 ```
+
+Run `pnpm dev` to build the native binding and start the TypeScript watcher.
 
 ## Next steps
 
-Continue with [TypeScript usage](/node_bindings/) for the primary integration path, or [Rust usage](/rust_usage/) when you need the core crate directly.
+Continue with [TypeScript usage](node_bindings.md) for the primary integration path, or [Rust usage](rust_usage.md) when you need the core crate directly.

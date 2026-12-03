@@ -1,0 +1,6 @@
+[book]
+title = "khaos"
+src = "src"
+
+[output.html]
+git-repository-url = "https://github.com/theobiabo/khaos"

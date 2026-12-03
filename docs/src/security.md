@@ -1,9 +1,4 @@
----
-title: Security model
-description: Understand what khaos protects, what it does not prove, and where it is safe to experiment.
-sidebar:
-  order: 6
----
+# Security model
 
 khaos is an educational and experimental cryptography project. It has not received an independent security audit.
 
@@ -83,6 +78,6 @@ A production release would need at least:
 9. Clear behavior when physical inputs disappear or become unhealthy.
 10. Reproducible release artifacts.
 
-:::danger[Current status]
-Do not use khaos as the only entropy source for production secrets.
-:::
+> **Current status**
+>
+> Do not use khaos as the only entropy source for production secrets.
